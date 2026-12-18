@@ -10,79 +10,79 @@
     <link>https://hobe.dev/ai/</link>
     <guid>https://hobe.dev/ai/</guid>
     <description><![CDATA[ 언어 모델, 도구 호출, 에이전트의 성능 평가 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>에이전트의 도구 호출 순서와 실패 지점</title>
     <link>https://hobe.dev/ai/tool-trace</link>
     <guid>https://hobe.dev/ai/tool-trace</guid>
-    <description><![CDATA[ 같은 요청을 두 모델에 맡겨도 최종 답변만 보면 어디서 판단이 갈렸는지 알기 어렵다. 각 모델이 어떤 도구를 어떤 순서로 호출했는지 적어 본다. 비교할 작업 예를 들어 두 모델에 “공개 노트에서 캘리브레이션 글을 찾아 제목과 첫 문장을 알려 줘”라고 요청한다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ 에이전트에게 검색을 시킬 때 쓸 만한 문제가 이 블로그에 하나 생겼다. HOBE.DEV에서 카메라 캘리브레이션을 다룬 글을 찾아 줘. 본문에 T_base_camera가 나오는 글이야. 공개된 제목과 첫 문장을 그대로 가져와 줘. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Systems</title>
     <link>https://hobe.dev/homelab/</link>
     <guid>https://hobe.dev/homelab/</guid>
     <description><![CDATA[ 서버와 네트워크, 서비스 배포와 장애 복구 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>백업 파일의 복원과 해시 검증</title>
     <link>https://hobe.dev/homelab/restore</link>
     <guid>https://hobe.dev/homelab/restore</guid>
-    <description><![CDATA[ 백업 작업이 끝나면 나중에 다시 열어야 할 파일을 하나 고른다. 원본을 덮어쓰지 않도록 빈 폴더에 복원한다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ README.md: OK 이 한 줄을 봤을 때도 복원한 README에는 그림이 빠져 있었다. HOBE.DEV 첫 화면을 찍어 둔 이미지다. README에는 밝은 화면과 어두운 화면에 쓸 캡처가 각각 한 장씩 들어간다. 정확히는 두 PNG 파일의 경로만 적혀 있다. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>HOBE.DEV</title>
     <link>https://hobe.dev/</link>
     <guid>https://hobe.dev/</guid>
     <description><![CDATA[ Hobeom의 논문 메모와 실험 기록, 개발 프로젝트 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Papers</title>
     <link>https://hobe.dev/papers/</link>
     <guid>https://hobe.dev/papers/</guid>
     <description><![CDATA[ 논문 리뷰, 주요 그림과 표, 세미나 발표 자료 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>3분 논문 발표에 남길 그림 한 장</title>
     <link>https://hobe.dev/papers/reading</link>
     <guid>https://hobe.dev/papers/reading</guid>
-    <description><![CDATA[ 발표 시간이 3분이라면 어떤 그림을 남길까? 논문에서 가장 중요한 주장을 한 문장으로 적고, 그 문장을 뒷받침하는 그림이나 표를 하나 고른다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ ResNet 논문을 3분 동안 소개한다면 첫 장에 그림 1을 띄우고 오른쪽 절반을 가려 두겠다. 왼쪽 그래프만으로도 한참 할 얘기가 있다. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Projects</title>
     <link>https://hobe.dev/projects/</link>
     <guid>https://hobe.dev/projects/</guid>
     <description><![CDATA[ 직접 만든 도구와 서비스의 설계, 구현 과정 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Quartz로 만든 HOBE.DEV의 첫 화면</title>
     <link>https://hobe.dev/projects/notebook</link>
     <guid>https://hobe.dev/projects/notebook</guid>
-    <description><![CDATA[ 홈 화면의 카드와 왼쪽 탐색 메뉴는 같은 Markdown 파일을 읽는다. 주제 이름을 바꿀 때 두 곳을 따로 수정할 필요가 없다. 주제 하나에 폴더 하나 각 주제의 index.md에는 제목, 한 줄 소개, 아이콘, 색상, 순서가 들어 있다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ devbook.zip을 포크한 이유는 첫 화면의 카드였다. 주제마다 색이 하나씩 있고 그 위에 원형 차트가 붙어 있었다. 카드에 들어가는 이름과 글 목록만 바꾸면 내 블로그가 될 것 같았다. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>카메라 좌표계에서 로봇 좌표계로</title>
     <link>https://hobe.dev/robotics/frames</link>
     <guid>https://hobe.dev/robotics/frames</guid>
-    <description><![CDATA[ 같은 점도 카메라에서 본 좌표와 로봇 베이스에서 본 좌표가 다르다. 측정값을 공유할 때는 숫자 앞에 기준 좌표계를 쓴다. 변환 방향 예를 들어 T_base_camera를 카메라 좌표에서 베이스 좌표로 가는 변환 행렬로 정했다면, 노트 첫 줄에 그 약속을 적는다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ 카메라로 본 점이 오른쪽으로 10 mm 움직였다. 로봇 베이스 기준으로도 오른쪽으로 10 mm 움직였을까? 카메라를 옆으로 90도 돌려 달았다면 로봇 쪽에서는 다른 축의 값이 바뀐다. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Methods</title>
     <link>https://hobe.dev/robotics/</link>
     <guid>https://hobe.dev/robotics/</guid>
     <description><![CDATA[ 실험 설계, 센서 보정, 측정 오차와 데이터 분석 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>Physical AI</title>
     <link>https://hobe.dev/welding/</link>
     <guid>https://hobe.dev/welding/</guid>
     <description><![CDATA[ 로봇의 지각과 제어, 시뮬레이션과 실제 환경의 차이 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item><item>
     <title>용접 영상과 전류 로그의 시간 동기화</title>
     <link>https://hobe.dev/welding/timeline</link>
     <guid>https://hobe.dev/welding/timeline</guid>
-    <description><![CDATA[ 영상의 0번 프레임과 센서 로그의 첫 행이 같은 시점을 가리키는지부터 확인한다. 녹화를 먼저 시작했다면 두 파일의 시작 시각이 다를 수 있다. 공통 사건 찾기 영상과 신호 양쪽에서 식별할 수 있는 사건을 고른다. ]]></description>
-    <pubDate>Thu, 17 Dec 2026 08:30:44 GMT</pubDate>
+    <description><![CDATA[ 전류 기록을 시작하고 카메라 녹화 버튼을 누른다. 두 파일을 열면 첫 샘플도 0초, 첫 프레임도 0초다. 두 버튼 사이에서 손이 움직인 시간은 어디로 갔을까? 용접 영상의 10초 지점에서 아크가 켜졌다. ]]></description>
+    <pubDate>Fri, 18 Dec 2026 04:21:09 GMT</pubDate>
   </item>
     </channel>
   </rss>

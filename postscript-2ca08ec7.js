@@ -1,0 +1,25 @@
+await Promise.all([
+  import("./static/scripts/script-0-8e00686e.js"),
+  import("./static/scripts/script-1-107cc421.js"),
+  import("./static/scripts/script-2-03cfd074.js"),
+  import("./static/scripts/script-3-0b5fb92e.js"),
+  import("./static/scripts/script-4-000f5c83.js"),
+  import("./static/scripts/script-5-1a0165b7.js"),
+  import("./static/scripts/script-6-82ea7476.js"),
+  import("./static/scripts/script-7-55609f05.js"),
+  import("./static/scripts/script-8-eb1e11ea.js"),
+  import("./static/scripts/script-9-7cea9d21.js"),
+  import("./static/scripts/script-10-e59f6358.js"),
+  import("./static/scripts/script-11-b3169c40.js"),
+  import("./static/scripts/script-12-e626d33f.js"),
+  import("./static/scripts/script-13-571db6a9.js"),
+  import("./static/scripts/script-14-40b53c67.js"),
+  import("./static/scripts/script-15-425fa156.js"),
+  import("./static/scripts/script-16-3cbbe5d4.js"),
+  import("./static/scripts/script-17-d70375f9.js"),
+  import("./static/scripts/script-18-d1d62d18.js"),
+  import("./static/scripts/script-19-919cc9ec.js"),
+  import("./static/scripts/script-20-d040e73d.js"),
+  import("./static/scripts/script-21-a1dbd1b3.js")
+]);
+await import("./static/scripts/script-22-202ebf3b.js");
