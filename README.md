@@ -1,3 +1,51 @@
+# HOBE.DEV
+
+Hobeom의 연구 노트입니다. 논문을 읽으며 남긴 메모와 실험 기록, 개발 프로젝트를 모았습니다. [DevBook](https://github.com/grafanaKibana/devbook.zip)의 Quartz 테마와 탐색 메뉴를 사용합니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hobe/home-dark.png">
+  <img src="docs/hobe/home-light.png" alt="HOBE.DEV의 여섯 주제 카드와 주제별 글 수">
+</picture>
+
+[글과 주제 편집](Web/notes/) · [테마와 홈 카드](Web/custom/hobe/) · [원본 업데이트 방법](docs/hobe/README.md) · [MIT 라이선스](LICENSE)
+
+## 로컬에서 보기
+
+Node.js 22.24.0과 npm 10.9.2 이상을 사용합니다. nvm 사용자는 `Web/`에서 `nvm install`로 [지정한 버전](Web/.nvmrc)을 설치할 수 있습니다.
+
+```sh
+cd Web
+npm ci
+npm run quartz -- plugin install
+npm run build
+npm run check:hobe
+npm run serve
+```
+
+브라우저에서 [로컬 미리보기](http://127.0.0.1:8080/)를 엽니다. 글이나 테마를 수정하면 `Web/`에서 `npm run build`를 다시 실행하고 새로고침합니다. 결과물은 `Web/public/`에 생깁니다.
+
+## 글 쓰기
+
+[Web/notes/](Web/notes/) 아래 주제 폴더에 Markdown 파일을 추가합니다. `index.md`는 주제 소개에 쓰므로 글에는 다른 파일명을 붙입니다. 처음 넣어 둔 여섯 편은 예시입니다. 필요에 따라 수정하거나 교체하세요.
+
+```markdown
+---
+title: 실험 조건을 기록하는 방법
+publish: true
+---
+
+첫 문단에 실험의 목적과 조건을 적습니다.
+
+## 관찰한 결과
+```
+
+**이 저장소는 공개되어 있습니다.** `publish: true`는 사이트에 글을 포함할지 결정합니다. GitHub에 올린 파일은 이 값과 관계없이 누구나 읽을 수 있으므로 개인 메모와 비밀 정보는 저장소 밖에 둡니다.
+
+원본 이력을 유지하려고 `Vault/`와 `Platform/`을 보존했습니다. HOBE.DEV는 `Web/notes/`에서만 글을 읽으며, Obsidian이나 RAG 서버 없이 빌드할 수 있습니다.
+
+<details>
+<summary>원본 DevBook 안내 보기 · 아래의 내보내기와 배포 절차는 원본 프로젝트용입니다</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/grafanaKibana/devbook.zip/HEAD/docs/assets/product-captures/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/grafanaKibana/devbook.zip/HEAD/docs/assets/product-captures/hero.png">
@@ -107,3 +155,5 @@ A vault commit waits for Syncer export; a pushed change then follows the website
 - [RAG playground](Platform/DevBook/README.md) — prerequisites, API endpoints, ingestion, and execution.
 - [Retrieval evaluation](Platform/DevBook/DevBook.Evaluations/README.md) — datasets, methodology, and reports.
 - [Project workflow](WORKFLOW.md) — issues, pull requests, CI checks, deployment, rollback, and releases.
+
+</details>

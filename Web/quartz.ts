@@ -1,3 +1,6 @@
+import { withDashboard } from "./custom/hobe/dashboard"
+import { HobeMetadata } from "./custom/hobe/editorial"
+import { SocialImages } from "./custom/hobe/social"
 import { ExcalidrawExport } from "./custom/components/excalidraw-export"
 import { ExcalidrawEnhance } from "./custom/components/excalidraw-enhance"
 import { ExplorerDisclosure } from "./custom/components/explorer-disclosure"
@@ -43,6 +46,13 @@ const explorerFilter: NonNullable<ExplorerOptions["filterFn"]> = (node) =>
 componentRegistry.setOptionOverrides("explorer", { filterFn: explorerFilter })
 
 const config = await loadQuartzConfig()
+const hobe = process.env.QUARTZ_CONFIG_PATH?.endsWith("hobe.yaml")
+if (hobe) {
+  config.plugins.transformers.push(HobeMetadata())
+  config.plugins.emitters.push(SocialImages())
+  const page = requireNamedPlugin(config.plugins.pageTypes, "ContentPage")
+  page.body = withDashboard(page.body)
+}
 
 insertAfterNamedPlugin(config.plugins.transformers, "Description", Seo())
 
@@ -58,11 +68,12 @@ unlistGenerated(requireNamedPlugin(config.plugins.pageTypes, "ExcalidrawPage"), 
 
 // The built-in 404 body reads its copy from the locale table, so the site's
 // wording replaces those strings rather than the engine's page component.
-Object.assign(i18n(config.configuration.locale).pages.error, {
-  notFound:
-    "Nothing is published at this address. The note may have moved, been renamed, or not be published yet — search for it from the header.",
-  home: "Back to Home",
-})
+if (!hobe)
+  Object.assign(i18n(config.configuration.locale).pages.error, {
+    notFound:
+      "Nothing is published at this address. The note may have moved, been renamed, or not be published yet — search for it from the header.",
+    home: "Back to Home",
+  })
 
 // Clean Syncer's committed markdown/HTML for the flattened web build.
 const links = requireNamedPlugin(config.plugins.transformers, "Links")
@@ -112,7 +123,8 @@ config.plugins.transformers.push(ClickableImages())
 // Emit the generated engine from the sanctioned custom/ surface. This avoids
 // placing DevBook-owned code under Quartz's upgrade-owned quartz/static tree.
 config.plugins.emitters.push(StepTraceStatic())
-config.plugins.emitters.push(ExcalidrawStatic())
+// HOBE.DEV has no drawing exports. Keep the optional vendor bundle off Pages.
+if (!hobe) config.plugins.emitters.push(ExcalidrawStatic())
 config.plugins.emitters.push(Robots())
 
 // Use the shared layout captured by Quartz's existing page dispatcher.
@@ -141,14 +153,14 @@ for (const pageLayout of Object.values(layout.byPageType)) {
 const steptrace = Steptrace()
 const complexity = Complexity()
 const excalidrawEnhance = ExcalidrawEnhance()
-const excalidrawExport = ExcalidrawExport()
+const drawingExports = hobe ? [] : [ExcalidrawExport()]
 const graphInteraction = GraphInteraction()
 layout.defaults.afterBody = [
   ...(layout.defaults.afterBody ?? []),
   steptrace,
   complexity,
   excalidrawEnhance,
-  excalidrawExport,
+  ...drawingExports,
   graphInteraction,
 ]
 for (const pageLayout of Object.values(layout.byPageType)) {
@@ -157,7 +169,7 @@ for (const pageLayout of Object.values(layout.byPageType)) {
     steptrace,
     complexity,
     excalidrawEnhance,
-    excalidrawExport,
+    ...drawingExports,
     graphInteraction,
   ]
 }
@@ -168,8 +180,6 @@ layout.defaults.afterBody = [...(layout.defaults.afterBody ?? []), floatingButto
 for (const pageLayout of Object.values(layout.byPageType)) {
   pageLayout.afterBody = [...(pageLayout.afterBody ?? []), floatingButtons]
 }
-
-const pageContribute = PageContribute()
 
 // Preserve the configured community footer and add per-page sharing inside it.
 const [footer, ...remainingFooters] = layout.defaults.footer ?? []
@@ -233,17 +243,19 @@ for (const pageLayout of Object.values(layout.byPageType)) {
   }
 }
 
-// Edit/Report links ride the article's content-meta row — date/reading-time on
-// the left.
-const contentMetaRow = ContentMetaRow({
-  meta: instantiateRegistered("content-meta"),
-  contribute: pageContribute,
-})
-layout.defaults.beforeBody = [...(layout.defaults.beforeBody ?? []), contentMetaRow]
-for (const [pageType, pageLayout] of Object.entries(layout.byPageType)) {
-  // A missing page has no date, reading time, or source file to edit.
-  if (pageType === "404") continue
-  pageLayout.beforeBody = [...(pageLayout.beforeBody ?? []), contentMetaRow]
+// HOBE uses Quartz's configured metadata and keeps inherited titles and
+// breadcrumbs. DevBook's extra Edit/Report links target the upstream Vault.
+if (!hobe) {
+  const contentMetaRow = ContentMetaRow({
+    meta: instantiateRegistered("content-meta"),
+    contribute: PageContribute(),
+  })
+  layout.defaults.beforeBody = [...(layout.defaults.beforeBody ?? []), contentMetaRow]
+  for (const [pageType, pageLayout] of Object.entries(layout.byPageType)) {
+    // A missing page has no date, reading time, or source file to edit.
+    if (pageType === "404") continue
+    pageLayout.beforeBody = [...(pageLayout.beforeBody ?? []), contentMetaRow]
+  }
 }
 
 export default config

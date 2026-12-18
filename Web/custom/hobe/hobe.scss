@@ -1,0 +1,286 @@
+// Native Korean fonts also keep local previews independent of font CDNs.
+:root[lang="ko"] {
+  --bodyFont:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    system-ui, sans-serif;
+  --headerFont: var(--bodyFont);
+  --titleFont: var(--bodyFont);
+  --codeFont: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+
+  .site-header .page-title {
+    font-weight: 850;
+    letter-spacing: -0.045em;
+  }
+
+  article p,
+  article li {
+    line-height: 1.8;
+  }
+
+  // With showCurrentPage off the last crumb still points to a parent.
+  .breadcrumb-element:last-child a[href]:not([href=""]) {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .content-meta {
+    font-size: 0.88rem;
+    color: var(--gray-on-tint);
+  }
+
+  // Reserve room for two-digit months so titles start in the same column.
+  .page-listing .section {
+    grid-template-columns: max-content minmax(0, 1fr);
+
+    > .meta {
+      min-inline-size: 8.1em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  // DevBook hides the Quartz list in favor of exported Datacore folder maps.
+  &[data-slug$="/index"]:not([data-slug="tags/index"]) .page-listing {
+    display: block;
+    border-top: 1px solid var(--lightgray);
+    margin-top: 2rem;
+  }
+}
+
+.dc-topic-dashboard {
+  container: hobe / inline-size;
+  font-family: var(--bodyFont);
+  --text-secondary: color-mix(in srgb, var(--darkgray) 64%, var(--gray));
+
+  .db-card {
+    box-sizing: border-box;
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    background: var(--light);
+    min-width: 0;
+  }
+
+  .dc-progress-hero {
+    display: grid;
+    gap: clamp(0.75rem, 3cqi, 2.2rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin: 0 0 1rem;
+    padding: clamp(1.1rem, 3cqi, 2rem);
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--secondary) 6%, var(--light)),
+      var(--light) 76%
+    );
+  }
+
+  #hobe-title {
+    font-size: clamp(1.4rem, 3.5cqi, 2.25rem);
+    letter-spacing: -0.05em;
+    line-height: 1.22;
+    margin: 0 0 0.65rem;
+    color: var(--dark);
+  }
+
+  .dc-progress-hero p {
+    max-width: 37rem;
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .hobe-ring {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(5rem, 14cqi, 8.5rem);
+    aspect-ratio: 1;
+    color: var(--dark);
+    svg {
+      position: absolute;
+      inset: 0;
+      fill: none;
+      stroke-width: 5;
+      transform: rotate(-90deg);
+    }
+    strong {
+      font-size: clamp(1.65rem, 4.2cqi, 2.65rem);
+      line-height: 1.15;
+    }
+    span {
+      margin-left: 0.15em;
+      font-size: 0.45em;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+  }
+
+  .dc-topic-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .dc-topic-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 1.9cqi, 1.45rem);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+
+    &:is(:hover, :focus-within) {
+      background-color: color-mix(in srgb, var(--topic) 5%, var(--light));
+      border-color: color-mix(in srgb, var(--topic) 60%, var(--lightgray));
+    }
+
+    p {
+      color: var(--text-secondary);
+      line-height: 1.65;
+      font-size: 0.91rem;
+      margin: 0.85rem 0 1.3rem;
+      text-wrap: pretty;
+    }
+
+    a {
+      text-decoration: none;
+    }
+    a:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
+    }
+  }
+
+  .dc-topic-title {
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+  }
+
+  .dc-topic-chip {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.38rem;
+    height: 2.38rem;
+    border-radius: 0.68rem;
+    color: color-mix(in srgb, var(--topic) 84%, var(--dark));
+    background: color-mix(in srgb, var(--topic) 13%, var(--light));
+  }
+
+  .db-card-title {
+    color: var(--dark);
+    font-weight: 720;
+    font-size: 1.09rem;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .hobe-count {
+    flex: none;
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--gray-on-tint);
+  }
+
+  .hobe-latest {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--lightgray);
+    color: var(--darkgray);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    font-weight: 550;
+    & + .hobe-latest {
+      margin-top: 0;
+      padding-top: 0.55rem;
+      border-top: 0;
+    }
+    svg {
+      color: var(--topic);
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+    }
+    &:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+  }
+
+  @container hobe (min-width: 28rem) {
+    .dc-topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container hobe (min-width: 42rem) {
+    .dc-topic-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container hobe (max-width: 34rem) {
+    .hobe-ring {
+      width: 4rem;
+    }
+    #hobe-title {
+      margin-bottom: 0.45rem;
+    }
+    .dc-progress-hero p {
+      font-size: 0.89rem;
+      text-wrap: balance;
+    }
+    .dc-topic-grid .dc-topic-chip {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+    }
+    .dc-topic-grid .db-card-title {
+      font-size: 1rem;
+    }
+  }
+}
+
+body:lang(ko) .article-title {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  margin: 1rem 0 0.35rem;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+  body:lang(ko) .page-listing .section {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .meta {
+      min-inline-size: 0;
+      margin: 0;
+      font-size: 0.85rem;
+    }
+    .desc h2 {
+      margin: 0;
+    }
+  }
+}

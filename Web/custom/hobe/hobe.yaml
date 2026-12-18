@@ -1,0 +1,36 @@
+extends: ../../quartz.config.yaml
+configuration:
+  pageTitle: HOBE.DEV
+  baseUrl: hobe.dev
+  locale: ko-KR
+  contentIndex:
+    rssLimit: 20
+  analytics: null
+  publishAssets: referenced
+  theme:
+    fontOrigin: local
+plugins:
+  - source: github:quartz-community/explorer
+    options:
+      title: 주제
+  - source: github:quartz-community/breadcrumbs
+    options:
+      rootName: 홈
+      showCurrentPage: false
+  - source: github:quartz-community/content-meta
+    options:
+      showReadingTime: false
+    layout:
+      condition: not-index
+  - source: github:quartz-community/footer
+    options:
+      links:
+        About: null
+        Changelog: null
+        Email: null
+        LinkedIn: null
+        GitHub: https://github.com/Hobeom/HOBE.DEV
+  - source: github:quartz-community/cname
+    enabled: false
+  - source: github:quartz-community/favicon
+    enabled: false

@@ -1,5 +1,5 @@
 @use "./variables.scss" as *;
-@use "./syncer";
+@use "sass:meta";
 @use "../../custom/complexity/styles";
 @use "sass:map";
 
@@ -2072,3 +2072,5 @@ blockquote {
   background: var(--light);
 }
 
+// Load HOBE overrides after the upstream theme.
+@include meta.load-css("../../custom/hobe/hobe");

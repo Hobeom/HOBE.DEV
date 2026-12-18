@@ -13,8 +13,11 @@
   },
   "scripts": {
     "quartz": "node ./quartz/bootstrap-cli.mjs",
-    "build": "npm run steptrace:build && npm run steptrace:check && node ./scripts/site-plugins.mjs && node ./scripts/site-content.mjs build",
-    "serve": "node ./scripts/site-content.mjs serve",
+    "build": "node ./quartz/bootstrap-cli.mjs build --config custom/hobe/hobe.yaml -d notes && node ./custom/hobe/brand.mjs",
+    "serve": "node ./custom/hobe/preview.mjs",
+    "check:hobe": "node ./custom/hobe/check.mjs",
+    "devbook:build": "npm run steptrace:build && npm run steptrace:check && node ./scripts/site-plugins.mjs && node ./scripts/site-content.mjs build",
+    "devbook:serve": "node ./scripts/site-content.mjs serve",
     "readme:image": "playwright install chromium && node ./scripts/generate-readme-image.mjs",
     "docs": "node ./quartz/bootstrap-cli.mjs build --serve -d docs",
     "check": "npm run complexity:test && npm run home:test && npm run steptrace:test && npm run steptrace:typecheck && npm run steptrace:check && tsc --noEmit --incremental false && npx prettier . --check",
